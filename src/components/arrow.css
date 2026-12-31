@@ -1,9 +1,0 @@
-.arrow {
-    border-left: 1rem solid transparent;
-    border-right: 1rem solid transparent;
-    border-top: 1rem solid white;
-    background-color: transparent;
-    width: 0;
-    height: 0;
-    display: inline-block;
-}
