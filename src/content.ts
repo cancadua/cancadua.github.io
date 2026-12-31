@@ -12,14 +12,13 @@ export const skills = [
   { title: 'Learning now', items: 'AI agents, distributed systems, Kubernetes' },
 ];
 
-export const experience = [
-  {
-    role: 'Frontend engineer',
-    company: 'ERP software company',
-    date: 'March 2023 – present',
-    text: 'Frontend development of enterprise software.',
-  },
-];
+export const experience = {
+  company: 'ERP software company',
+  roles: [
+    { title: 'Software developer', date: '2025 – present' },
+    { title: 'Junior software developer', date: 'March 2023 – 2025' },
+  ],
+};
 
 export const tavern = {
   name: 'KC Lord’s Tavern',

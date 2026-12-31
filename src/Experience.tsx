@@ -3,15 +3,12 @@ import { experience } from './content';
 export const Experience = () => (
   <section id="experience">
     <h2>Experience</h2>
-    <ul className="jobs">
-      {experience.map(({ role, company, date, text }) => (
-        <li key={date}>
+    <h3 className="company">{experience.company}</h3>
+    <ul className="roles">
+      {experience.roles.map(({ title, date }) => (
+        <li key={title}>
+          <h4>{title}</h4>
           <p className="date">{date}</p>
-          <div>
-            <h3>{role}</h3>
-            <p className="company">{company}</p>
-            <p>{text}</p>
-          </div>
         </li>
       ))}
     </ul>
