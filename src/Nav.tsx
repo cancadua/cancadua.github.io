@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 const sections = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
-  { id: 'play', label: 'Play' },
   { id: 'contact', label: 'Contact' },
 ];
 

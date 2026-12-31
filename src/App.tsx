@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { contact, earlierProjects, email, mainProject, skills } from './content';
 import { CopyEmail } from './CopyEmail';
-import { KnightSky } from './KnightSky';
-import { KnightsTour } from './KnightsTour';
 import { Nav } from './Nav';
 import { ProjectCard } from './ProjectCard';
 import { Tags } from './Tags';
@@ -31,16 +29,11 @@ export const App = () => (
 
     <main>
       <section id="about">
-        <div className="hello">
-          <div>
-            <h1>Hello, my name is Adrian.</h1>
-            <p className="intro">
-              I’m a frontend engineer in Kraków. For more than three years I’ve built enterprise ERP systems, mostly in
-              Angular. After hours I build the backend too, <a href="#play">play chess</a> and read about space.
-            </p>
-          </div>
-          <KnightSky />
-        </div>
+        <h1>Hello, my name is Adrian.</h1>
+        <p className="intro">
+          I’m a frontend engineer in Kraków. For more than three years I’ve built enterprise ERP systems, mostly in
+          Angular. After hours I build the backend too, and read about space.
+        </p>
         <dl>
           {skills.map((skill) => (
             <div key={skill.title}>
@@ -59,20 +52,7 @@ export const App = () => (
         </div>
       </section>
 
-      <section id="play">
-        <div className="split">
-          <div>
-            <h2>Your move</h2>
-            <p className="intro">
-              This is the knight’s tour, a puzzle more than a thousand years old. Visit all 25 squares, each exactly
-              once. Dots mark your legal moves.
-            </p>
-          </div>
-          <KnightsTour />
-        </div>
-      </section>
-
-      <section id="contact" className="right">
+      <section id="contact">
         <h2>Contact</h2>
         <ul className="contact">
           {contact.map(({ label, href, icon }) => (
