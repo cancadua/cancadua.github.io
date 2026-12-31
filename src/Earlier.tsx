@@ -10,10 +10,10 @@ export const Earlier = () => {
   return (
     <div className="earlier">
       <h3>Earlier projects</h3>
-      <p>From my computer science studies, 2022 and 2023.</p>
+      <p>Student work from my computer science degree.</p>
       <div className="earlier-body">
         <ul>
-          {earlierProjects.map(({ name, image, text, tech, links }, i) => (
+          {earlierProjects.map(({ name, date, image, text, tech, links }, i) => (
             <li
               key={name}
               className={i === active ? 'active' : undefined}
@@ -22,6 +22,7 @@ export const Earlier = () => {
             >
               <img src={image} width="960" height="540" loading="lazy" alt="" />
               <h4>{name}</h4>
+              <p className="date">{date}</p>
               <p>{text}</p>
               <p className="tech">{tech}</p>
               <p className="links">

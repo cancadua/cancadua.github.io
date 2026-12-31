@@ -12,13 +12,14 @@ const shots = tavern.features.map(({ image, alt }) => ({
 /** The main project: one large screen that changes with the selected feature. */
 export const Showcase = () => {
   const [active, setActive] = useState(0);
-  const { name, text, features, stack, links } = tavern;
+  const { name, date, text, features, stack, links } = tavern;
 
   return (
     <article className="showcase">
       <header>
         <div>
           <h3>{name}</h3>
+          <p className="date">{date}</p>
           <p>{text}</p>
         </div>
         <p className="links">
