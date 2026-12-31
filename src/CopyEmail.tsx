@@ -15,7 +15,7 @@ export const CopyEmail = ({ email }: { email: string }) => {
   return (
     <span className="copy">
       <button type="button" onClick={copy} aria-label="Copy email address">
-        {state === 'copied' ? 'Copied' : 'Copy'}
+        {state === 'copied' ? 'Copied' : 'Copy address'}
       </button>
       <span role="status" className={state === 'failed' ? undefined : 'sr-only'}>
         {state === 'copied' && 'Email address copied'}
