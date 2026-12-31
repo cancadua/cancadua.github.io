@@ -12,14 +12,6 @@ export const skills = [
   { title: 'Learning now', items: 'AI agents, distributed systems, Kubernetes' },
 ];
 
-export interface Project {
-  name: string;
-  image: string;
-  text: string;
-  tags: string[];
-  links: { label: string; href: string }[];
-}
-
 export const tavern = {
   name: 'KC Lord’s Tavern',
   text: 'Guides and planning tools for players of the game King’s Choice, from the interface to the API and database. Behind a login, alliance leaders also track rewards and see who to award next.',
@@ -61,12 +53,12 @@ export const tavern = {
   ],
 };
 
-export const earlierProjects: Project[] = [
+export const earlierProjects = [
   {
     name: 'collect-dog',
     image: '/collect-dog.webp',
     text: 'Collects random dog photos from a public API and sorts them by breed.',
-    tags: ['JavaScript', 'React', 'RWD'],
+    tech: 'JavaScript, React',
     links: [
       { label: 'Demo', href: 'https://cancadua.github.io/collect-dog/' },
       { label: 'Code', href: 'https://github.com/cancadua/collect-dog' },
@@ -75,8 +67,8 @@ export const earlierProjects: Project[] = [
   {
     name: 'todo-app',
     image: '/todo-app.webp',
-    text: 'A task board with a colour theme for each task. Tasks are removed by dragging them to a delete area, and everything is kept in local storage.',
-    tags: ['JavaScript', 'React', 'Redux', 'TailwindCSS'],
+    text: 'A task board with a colour for each task and drag-to-delete, kept in local storage.',
+    tech: 'JavaScript, React, Redux, Tailwind CSS',
     links: [
       { label: 'Demo', href: 'https://cancadua.github.io/todo-app/' },
       { label: 'Code', href: 'https://github.com/cancadua/todo-app' },
@@ -86,7 +78,7 @@ export const earlierProjects: Project[] = [
     name: 'open-blog',
     image: '/open-blog.webp',
     text: 'The same blog built three times, in MERN, Django and Ruby on Rails, to compare the stacks.',
-    tags: ['React', 'Express', 'Django', 'Ruby on Rails'],
+    tech: 'React, Express, Django, Ruby on Rails',
     links: [{ label: 'Code', href: 'https://github.com/cancadua/open-blog-mern-client' }],
   },
 ];
