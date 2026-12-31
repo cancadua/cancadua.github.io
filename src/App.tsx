@@ -1,109 +1,65 @@
-import { earlier, links, skills, tavern } from './content';
-import { KnightsTour } from './KnightsTour';
-import { Scene } from './Scene';
+import { contact, earlierProjects, mainProject, skills } from './content';
+import { ProjectCard } from './ProjectCard';
+import { Tags } from './Tags';
+
+const icons = {
+  mail: 'M2 4h20v16H2zm2 3v11h16V7l-8 6zm1-1 7 5 7-5z',
+  github:
+    'M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3',
+  linkedin:
+    'M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1M7.1 20.5H3.6V9h3.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0',
+};
 
 export const App = () => (
   <>
-    <header className="hero">
+    <header>
       <nav aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#play">Off the clock</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
-      <div className="intro">
-        <h1>Adrian Galus</h1>
-        <p>
-          Frontend engineer in Kraków. For more than three years I’ve built enterprise ERP systems, mostly in Angular.
-          After hours I build the backend too.
-        </p>
-        <div className="actions">
-          <a className="button solid" href="#work">See my work</a>
-          <a className="button" href={`mailto:${links.email}`}>Email me</a>
-        </div>
-      </div>
-      <Scene />
     </header>
 
     <main>
-      <section id="work" className="band night">
-        <div className="lead">
-          <div>
-            <h2>KC Lord’s Tavern</h2>
-            <p>
-              Guides and planning tools for players of the game King’s Choice. I designed and built all of it: an
-              Angular 22 site, an ASP.NET Core API and a PostgreSQL database.
-            </p>
-            <div className="actions">
-              <a className="button solid" href={tavern.live}>Visit the site</a>
-              <a className="button" href={tavern.frontend}>Frontend code</a>
-              <a className="button" href={tavern.api}>API code</a>
-            </div>
-          </div>
-          <div className="shots">
-            <img src="/kc-home.webp" width="1440" height="900" alt="KC Lord’s Tavern home page with search and a list of event guides" />
-            <img src="/kc-tool.webp" width="1440" height="1000" loading="lazy" alt="The Uncharted Waters planning tool with lists of populated and vacant cities" />
-          </div>
-        </div>
-        <div className="notes">
-          {tavern.notes.map((note) => (
-            <div key={note.title}>
-              <h3>{note.title}</h3>
-              <p>{note.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="skills" className="band day">
-        <h2>What I work with</h2>
+      <section id="about">
+        <h1>Hello, my name is Adrian.</h1>
+        <p className="intro">
+          I’m a frontend engineer in Kraków. For more than three years I’ve built enterprise ERP systems, mostly in
+          Angular. After hours I build the backend too, play chess and read about space.
+        </p>
         <dl>
           {skills.map((skill) => (
             <div key={skill.title}>
               <dt>{skill.title}</dt>
-              <dd>{skill.text}</dd>
+              <dd><Tags items={skill.tags} /></dd>
             </div>
           ))}
         </dl>
-        <h2>Earlier projects</h2>
-        <p>Built while I was studying computer science, in 2022 and 2023.</p>
-        <ul className="earlier">
-          {earlier.map((project) => (
-            <li key={project.name}>
-              <h3>{project.name}</h3>
-              <p>{project.text}</p>
-              <span>
-                {project.live && <a href={project.live} aria-label={`${project.name} demo`}>Demo</a>}
-                <a href={project.code} aria-label={`${project.name} code`}>Code</a>
-              </span>
+      </section>
+
+      <section id="projects" className="right">
+        <h2>Projects</h2>
+        <ProjectCard project={mainProject} main />
+        <div className="earlier">
+          {earlierProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <ul className="contact">
+          {contact.map(({ label, href, icon }) => (
+            <li key={href}>
+              <a href={href}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={icons[icon]} /></svg>
+                {label}
+              </a>
             </li>
           ))}
         </ul>
       </section>
-
-      <section id="play" className="band wine">
-        <div className="split">
-          <div>
-            <h2>Off the clock</h2>
-            <p>I play chess and competitive games, read about astronomy and get lost in fantasy worlds.</p>
-            <p>
-              Here is an old chess puzzle, the knight’s tour. Visit all 25 squares, each exactly once. The outlined
-              squares are your legal moves.
-            </p>
-          </div>
-          <KnightsTour />
-        </div>
-      </section>
     </main>
 
-    <footer id="contact" className="band dusk">
-      <h2>Your move</h2>
-      <p>Write to me about a role, a project or a good chess opening.</p>
-      <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
-      <div className="actions">
-        <a className="button" href={links.github}>GitHub</a>
-        <a className="button" href={links.linkedin}>LinkedIn</a>
-      </div>
-    </footer>
+    <footer>Adrian Galus | {new Date().getFullYear()}</footer>
   </>
 );

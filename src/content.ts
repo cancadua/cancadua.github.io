@@ -1,55 +1,67 @@
-export const links = {
-  email: 'adr.galus@gmail.com',
-  github: 'https://github.com/cancadua',
-  linkedin: 'https://www.linkedin.com/in/a-galus',
-};
+export const contact = [
+  { label: 'adr.galus@gmail.com', href: 'mailto:adr.galus@gmail.com', icon: 'mail' },
+  { label: 'github.com/cancadua', href: 'https://github.com/cancadua', icon: 'github' },
+  { label: 'linkedin.com/in/a-galus', href: 'https://www.linkedin.com/in/a-galus', icon: 'linkedin' },
+] as const;
 
-export const tavern = {
-  live: 'https://kc-lords-tavern.com/',
-  frontend: 'https://github.com/cancadua/fan-site-kings-choice',
-  api: 'https://github.com/cancadua/kcfs-alliance-management',
-  notes: [
-    {
-      title: 'Many people, one map',
-      text: 'Players plan together on a shared map opened with a short code. When two edits collide, the API re-reads the latest version and applies the change on top, so nobody’s move is lost.',
-    },
-    {
-      title: 'Guides that load as plain HTML',
-      text: 'Public pages are prerendered at build time, each with its own address to share. Everything beyond the home page is lazy-loaded.',
-    },
-    {
-      title: 'Fair rewards by numbers',
-      text: 'Alliance leaders get a ranked list of who should be rewarded next, scored from activity, time since the last award and rewards already received.',
-    },
-    {
-      title: 'Releases that fail safely',
-      text: 'One pipeline builds production and a preview together. If either build breaks, nothing is published and the live site stays as it was.',
-    },
+export const skills = [
+  { title: 'At work', tags: ['Angular', 'TypeScript', 'RxJS', 'HTML', 'CSS'] },
+  { title: 'In my own projects', tags: ['C#', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Docker', 'GitHub Actions'] },
+  { title: 'Learning now', tags: ['AI agents', 'Distributed systems', 'Kubernetes'] },
+];
+
+export interface Project {
+  name: string;
+  image: string;
+  text: string;
+  points?: string[];
+  tags: string[];
+  links: { label: string; href: string }[];
+}
+
+export const mainProject: Project = {
+  name: 'KC Lord’s Tavern',
+  image: '/kc-home.webp',
+  text: 'Guides and planning tools for players of the game King’s Choice, from the interface to the API and database.',
+  points: [
+    'Players plan together on a shared map. When two edits collide, the API merges them, so nobody’s move is lost.',
+    'Alliance leaders see who to reward next, scored from activity and past awards.',
+    'Public pages are prerendered to HTML, and everything beyond the home page is lazy-loaded.',
+  ],
+  tags: ['Angular', 'TypeScript', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+  links: [
+    { label: 'Visit the site', href: 'https://kc-lords-tavern.com/' },
+    { label: 'Frontend code', href: 'https://github.com/cancadua/fan-site-kings-choice' },
+    { label: 'API code', href: 'https://github.com/cancadua/kcfs-alliance-management' },
   ],
 };
 
-export const skills = [
-  { title: 'At work', text: 'Angular, TypeScript, RxJS, HTML and CSS, in enterprise ERP systems' },
-  { title: 'In my own projects', text: 'C#, ASP.NET Core, Entity Framework Core, PostgreSQL, Docker, GitHub Actions' },
-  { title: 'Learning now', text: 'AI agents, distributed systems, Kubernetes, frontend architecture' },
-];
-
-export const earlier = [
+export const earlierProjects: Project[] = [
   {
-    name: 'open-blog',
-    text: 'The same blog built three times, in MERN, Django and Ruby on Rails, to compare the stacks.',
-    code: 'https://github.com/cancadua/open-blog-mern-client',
+    name: 'collect-dog',
+    image: '/collect-dog.webp',
+    text: 'Collects random dog photos from a public API and sorts them by breed.',
+    tags: ['JavaScript', 'React', 'RWD'],
+    links: [
+      { label: 'Demo', href: 'https://cancadua.github.io/collect-dog/' },
+      { label: 'Code', href: 'https://github.com/cancadua/collect-dog' },
+    ],
   },
   {
     name: 'todo-app',
-    text: 'A task board with colour themes and drag-to-delete, kept in Redux and local storage.',
-    code: 'https://github.com/cancadua/todo-app',
-    live: 'https://cancadua.github.io/todo-app/',
+    image: '/todo-app.webp',
+    text: 'A task board with a colour theme for each task. Tasks are removed by dragging them to a delete area, and everything is kept in local storage.',
+    tags: ['JavaScript', 'React', 'Redux', 'TailwindCSS'],
+    links: [
+      { label: 'Demo', href: 'https://cancadua.github.io/todo-app/' },
+      { label: 'Code', href: 'https://github.com/cancadua/todo-app' },
+    ],
   },
   {
-    name: 'collect-dog',
-    text: 'Collects random dog photos from a public API and sorts them by breed.',
-    code: 'https://github.com/cancadua/collect-dog',
-    live: 'https://cancadua.github.io/collect-dog/',
+    name: 'open-blog',
+    image: '/open-blog.webp',
+    text: 'The same blog built three times, in MERN, Django and Ruby on Rails, to compare the stacks.',
+    tags: ['React', 'Express', 'Django', 'Ruby on Rails'],
+    links: [{ label: 'Code', href: 'https://github.com/cancadua/open-blog-mern-client' }],
   },
 ];

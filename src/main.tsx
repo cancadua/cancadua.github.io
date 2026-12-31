@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/gloock';
-import '@fontsource-variable/figtree';
+import '@fontsource-variable/montserrat';
 import './styles.css';
 import { App } from './App';
 
