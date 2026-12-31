@@ -38,6 +38,9 @@ nav a {
   text-decoration: none;
   transition: color .3s;
 }
+nav .home { margin-right: auto; color: #fff; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+nav .home.shown { opacity: 1; visibility: visible; }
+@media (max-width: 599px) { nav .home { display: none; } }
 nav a:hover { color: var(--pale); }
 nav a[aria-current] { color: #fff; text-decoration: underline 2px; text-underline-offset: 8px; }
 
@@ -49,7 +52,7 @@ section.right { padding: 8px clamp(18px, 4vw, 48px) 8px 0; border: 0; border-rig
 
 /* Where supported, sections slide in as they are scrolled to, and the header line shows reading progress. */
 @supports (animation-timeline: view()) {
-  section:not(#about) { animation-timeline: view(); animation-range: entry 0% entry 45%; animation-duration: auto; animation-timing-function: linear; }
+  section:not(.hero) { animation-timeline: view(); animation-range: entry 0% entry 45%; animation-duration: auto; animation-timing-function: linear; }
   header { border-color: #ffffff40; }
   header::after {
     content: '';
@@ -64,11 +67,43 @@ section.right { padding: 8px clamp(18px, 4vw, 48px) 8px 0; border: 0; border-rig
 }
 @keyframes progress { from { transform: scaleX(0); } }
 
-h1, h2 { font-weight: 300; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(36px, 6vw, 68px); }
+h2 { font-weight: 300; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 h2 { font-size: clamp(34px, 5vw, 54px); }
 .right h2 { margin-bottom: 32px; text-align: right; }
-.intro { max-width: 36em; margin-top: 24px; font-size: clamp(18px, 2vw, 21px); }
+
+/* First screen: two words held between the left and the right line */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) auto;
+  gap: 0 clamp(24px, 5vw, 80px);
+  min-height: calc(min(100svh, 940px) - 150px);
+  padding: 0;
+  border: 0;
+  animation: none;
+}
+.hero h1 { display: contents; font-size: var(--name); font-weight: 200; line-height: 1; letter-spacing: -.045em; }
+.hero { --name: min(15.5vw, 29svh, 236px); }
+.word { position: relative; display: block; white-space: nowrap; padding-block: .06em .16em; }
+.word:first-child { grid-column: 1 / -1; padding-left: .16em; }
+.word:last-child { grid-column: 2; grid-row: 2; align-self: end; padding-right: .2em; text-align: right; }
+.word::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; background: #fff; transform-origin: top; animation: grow .9s ease-out both; }
+.word:last-child::before { inset: 0 0 0 auto; transform-origin: bottom; }
+.word span { font-weight: 200; transition: font-weight .25s ease-out; animation: wave .9s ease-in-out backwards; }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes wave { from { opacity: 0; font-weight: 100; } 50% { opacity: 1; font-weight: 900; } to { font-weight: 200; } }
+.intro { grid-column: 1; grid-row: 2; align-self: end; display: grid; gap: 14px; max-width: 30em; padding-bottom: calc(var(--name) * .2); animation: rise .8s .7s ease-out both; }
+.role { font-size: clamp(20px, 2vw, 26px); font-weight: 600; line-height: 1.3; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.actions a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; border: 1px solid #fff; border-radius: 8px; font-weight: 600; text-decoration: none; transition: background .25s, color .25s; }
+.actions a:hover, .actions .solid { background: #fff; color: #000; }
+.actions .solid:hover { background: var(--pale); }
+@media (max-width: 859px) {
+  .hero { --name: min(19vw, 150px); grid-template: auto auto 1fr / minmax(0, 1fr); gap: 0; min-height: 0; }
+  .word:last-child { grid-column: 1; grid-row: 2; }
+  .intro { grid-row: 3; padding: 36px 0 0; }
+}
 
 dl { display: grid; gap: 28px 40px; margin-top: 44px; }
 dt { margin-bottom: 12px; color: var(--blue); font-weight: 600; }

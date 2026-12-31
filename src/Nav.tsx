@@ -28,6 +28,7 @@ export const Nav = () => {
 
   return (
     <nav aria-label="Main">
+      <a className={`home${active === 'about' ? '' : ' shown'}`} href="#about" tabIndex={active === 'about' ? -1 : 0}>Adrian Galus</a>
       {sections.map(({ id, label }) => (
         <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
       ))}

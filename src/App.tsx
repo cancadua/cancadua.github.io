@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { contact, earlierProjects, email, mainProject, skills } from './content';
 import { CopyEmail } from './CopyEmail';
+import { Hero } from './Hero';
 import { Nav } from './Nav';
 import { ProjectCard } from './ProjectCard';
 import { Tags } from './Tags';
@@ -28,12 +29,10 @@ export const App = () => (
     </header>
 
     <main>
-      <section id="about">
-        <h1>Hello, my name is Adrian.</h1>
-        <p className="intro">
-          I’m a frontend engineer in Kraków. For more than three years I’ve built enterprise ERP systems, mostly in
-          Angular. After hours I build the backend too, and read about space.
-        </p>
+      <Hero />
+
+      <section id="skills">
+        <h2>What I work with</h2>
         <dl>
           {skills.map((skill) => (
             <div key={skill.title}>
