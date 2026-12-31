@@ -7,8 +7,7 @@ export const Hero = () => (
       <LiveHeading as="h1" lines={['Hello, my', 'name is Adrian.']} />
       <p className="role">Frontend engineer in Kraków</p>
       <p>
-        For more than three years I’ve built enterprise ERP systems, mostly in Angular. After hours I build the backend
-        too.
+        I build enterprise applications, mostly in Angular. After hours I build the backend too.
       </p>
       <div className="actions">
         <a className="solid" href="#projects">See my work</a>

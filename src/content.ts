@@ -7,8 +7,8 @@ export const contact = [
 ] as const;
 
 export const skills = [
-  { title: 'At work', items: 'Angular, TypeScript, RxJS, HTML, CSS' },
-  { title: 'In my own projects', items: 'C#, ASP.NET Core, EF Core, PostgreSQL, Docker, GitHub Actions' },
+  { title: 'Frontend', items: 'Angular, TypeScript, RxJS, HTML, CSS' },
+  { title: 'Backend and tools', items: 'C#, ASP.NET Core, EF Core, PostgreSQL, Docker, GitHub Actions' },
   { title: 'Learning now', items: 'AI agents, distributed systems, Kubernetes' },
 ];
 
@@ -17,7 +17,7 @@ export const experience = [
     role: 'Frontend engineer',
     company: 'ERP software company',
     date: 'March 2023 – present',
-    text: 'I build the frontend of a genuinely complex enterprise system in Angular, TypeScript and RxJS. Its business rules are highly specific and the requirements keep changing. Making that work in a clear interface is what I enjoy most.',
+    text: 'Frontend development of enterprise software.',
   },
 ];
 
