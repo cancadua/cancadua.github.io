@@ -29,15 +29,16 @@ header {
 }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 2; padding: 12px 20px; background: #fff; color: #000; font-weight: 600; }
 .skip:focus { top: 12px; }
-nav { display: flex; justify-content: flex-end; gap: clamp(14px, 4.5vw, 56px); }
+nav { display: flex; justify-content: flex-end; gap: clamp(12px, 4.2vw, 56px); }
 nav a {
   padding-block: 18px;
   color: var(--blue);
-  font-size: clamp(16px, 2vw, 21px);
+  font-size: clamp(14px, 4.2vw, 16px);
   font-weight: 500;
   text-decoration: none;
   transition: color .3s;
 }
+@media (min-width: 800px) { nav a { font-size: clamp(16px, 2vw, 21px); } }
 nav .home { margin-right: auto; color: #fff; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 nav .home.shown { opacity: 1; visibility: visible; }
 @media (max-width: 599px) { nav .home { display: none; } }
@@ -109,6 +110,17 @@ dd { font-size: clamp(17px, 1.5vw, 19px); }
 .links { display: flex; flex-wrap: wrap; column-gap: 24px; }
 .links a { padding-block: 9px; color: var(--blue); font-weight: 600; text-underline-offset: 5px; }
 .links a:hover { color: var(--pale); }
+
+.jobs { display: grid; gap: 40px; margin-top: 28px; }
+.jobs li { display: grid; gap: 4px 48px; }
+.jobs h3 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; line-height: 1.25; }
+.jobs .company { margin-bottom: 12px; color: var(--grey); font-weight: 500; }
+.jobs p { max-width: 38em; }
+.jobs .date { font-size: 17px; }
+@media (min-width: 860px) {
+  .jobs li { grid-template-columns: 220px 1fr; }
+  .jobs .date { line-height: 35px; }
+}
 
 .showcase header { position: static; display: grid; gap: 8px 64px; padding: 0; border: 0; }
 .showcase header::after { content: none; }

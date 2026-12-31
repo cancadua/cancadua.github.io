@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Contact } from './Contact';
 import { Earlier } from './Earlier';
+import { Experience } from './Experience';
 import { Hero } from './Hero';
 import { Nav } from './Nav';
 import { Showcase } from './Showcase';
@@ -21,6 +22,8 @@ export const App = () => (
 
     <main>
       <Hero />
+
+      <Experience />
 
       <section id="projects" className="right">
         <h2>Projects</h2>
