@@ -1,5 +1,7 @@
+export const email = 'adr.galus@gmail.com';
+
 export const contact = [
-  { label: 'adr.galus@gmail.com', href: 'mailto:adr.galus@gmail.com', icon: 'mail' },
+  { label: email, href: `mailto:${email}`, icon: 'mail' },
   { label: 'github.com/cancadua', href: 'https://github.com/cancadua', icon: 'github' },
   { label: 'linkedin.com/in/a-galus', href: 'https://www.linkedin.com/in/a-galus', icon: 'linkedin' },
 ] as const;
@@ -13,8 +15,10 @@ export const skills = [
 export interface Project {
   name: string;
   image: string;
+  smallImage?: string;
   text: string;
   points?: string[];
+  stack?: { part: string; tech: string; host: string }[];
   tags: string[];
   links: { label: string; href: string }[];
 }
@@ -22,13 +26,19 @@ export interface Project {
 export const mainProject: Project = {
   name: 'KC Lord’s Tavern',
   image: '/kc-home.webp',
+  smallImage: '/kc-home-720.webp',
   text: 'Guides and planning tools for players of the game King’s Choice, from the interface to the API and database.',
   points: [
     'Players plan together on a shared map. When two edits collide, the API merges them, so nobody’s move is lost.',
     'Alliance leaders see who to reward next, scored from activity and past awards.',
     'Public pages are prerendered to HTML, and everything beyond the home page is lazy-loaded.',
   ],
-  tags: ['Angular', 'TypeScript', 'ASP.NET Core', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+  stack: [
+    { part: 'Site', tech: 'Angular 22', host: 'GitHub Pages' },
+    { part: 'API', tech: 'ASP.NET Core', host: 'Render' },
+    { part: 'Database', tech: 'PostgreSQL', host: 'Neon' },
+  ],
+  tags: ['TypeScript', 'C#', 'EF Core', 'Docker', 'GitHub Actions'],
   links: [
     { label: 'Visit the site', href: 'https://kc-lords-tavern.com/' },
     { label: 'Frontend code', href: 'https://github.com/cancadua/fan-site-kings-choice' },
