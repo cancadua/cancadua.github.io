@@ -7,9 +7,9 @@ export const contact = [
 ] as const;
 
 export const skills = [
-  { title: 'At work', tags: ['Angular', 'TypeScript', 'RxJS', 'HTML', 'CSS'] },
-  { title: 'In my own projects', tags: ['C#', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Docker', 'GitHub Actions'] },
-  { title: 'Learning now', tags: ['AI agents', 'Distributed systems', 'Kubernetes'] },
+  { title: 'At work', items: 'Angular, TypeScript, RxJS, HTML, CSS' },
+  { title: 'In my own projects', items: 'C#, ASP.NET Core, EF Core, PostgreSQL, Docker, GitHub Actions' },
+  { title: 'Learning now', items: 'AI agents, distributed systems, Kubernetes' },
 ];
 
 export interface Project {

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { contact, earlierProjects, email, mainProject, skills } from './content';
+import { contact, earlierProjects, email, mainProject } from './content';
 import { CopyEmail } from './CopyEmail';
 import { Hero } from './Hero';
 import { Nav } from './Nav';
 import { ProjectCard } from './ProjectCard';
-import { Tags } from './Tags';
 
 const icons = {
   mail: 'M2 4h20v16H2zm2 3v11h16V7l-8 6zm1-1 7 5 7-5z',
@@ -30,18 +29,6 @@ export const App = () => (
 
     <main>
       <Hero />
-
-      <section id="skills">
-        <h2>What I work with</h2>
-        <dl>
-          {skills.map((skill) => (
-            <div key={skill.title}>
-              <dt>{skill.title}</dt>
-              <dd><Tags items={skill.tags} /></dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       <section id="projects" className="right">
         <h2>Projects</h2>
