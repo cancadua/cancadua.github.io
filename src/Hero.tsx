@@ -3,6 +3,7 @@ import { LiveHeading } from './LiveHeading';
 
 export const Hero = () => (
   <section id="about" className="duo hero">
+    <div className="planet" aria-hidden="true" />
     <div className="start">
       <LiveHeading as="h1" lines={['Hello, my', 'name is Adrian.']} />
       <p className="role">Frontend engineer in Kraków</p>

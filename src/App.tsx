@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Backdrop } from './Backdrop';
 import { Contact } from './Contact';
 import { Earlier } from './Earlier';
 import { Experience } from './Experience';
@@ -15,8 +16,9 @@ const Year = () => {
 
 export const App = () => (
   <>
+    <Backdrop />
     <a className="skip" href="#about">Skip to content</a>
-    <header>
+    <header className="top">
       <Nav />
     </header>
 
@@ -34,6 +36,7 @@ export const App = () => (
       <Contact />
     </main>
 
+    <div className="horizon" aria-hidden="true" />
     <footer>Adrian Galus | <Year /></footer>
   </>
 );

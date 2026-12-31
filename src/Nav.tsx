@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const sections = [
   { id: 'about', label: 'About' },
@@ -9,6 +9,22 @@ const sections = [
 
 export const Nav = () => {
   const [active, setActive] = useState('about');
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [marker, setMarker] = useState<{ left: number; width: number } | null>(null);
+  const nav = useRef<HTMLElement>(null);
+  const marked = hovered ?? active;
+
+  // One line slides to the hovered link, or back to the current section.
+  useEffect(() => {
+    const place = () => {
+      const link = nav.current!.querySelector<HTMLElement>(`[data-section="${marked}"]`)!;
+      setMarker({ left: link.offsetLeft, width: link.offsetWidth });
+    };
+    place();
+    document.fonts.ready.then(place);
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [marked]);
 
   useEffect(() => {
     const update = () => {
@@ -28,11 +44,20 @@ export const Nav = () => {
   }, []);
 
   return (
-    <nav aria-label="Main">
-      <a className={`home${active === 'about' ? '' : ' shown'}`} href="#about" tabIndex={active === 'about' ? -1 : 0}>Adrian Galus</a>
+    <nav ref={nav} aria-label="Main" className={marker ? 'ready' : undefined} onPointerLeave={() => setHovered(null)}>
+      <a className="home" href="#about">Adrian Galus</a>
       {sections.map(({ id, label }) => (
-        <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
+        <a
+          key={id}
+          data-section={id}
+          href={`#${id}`}
+          aria-current={active === id ? 'location' : undefined}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(id)}
+        >
+          {label}
+        </a>
       ))}
+      {marker && <span className="marker" style={{ transform: `translateX(${marker.left}px) scaleX(${marker.width})` }} />}
     </nav>
   );
 };
