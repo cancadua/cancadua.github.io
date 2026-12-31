@@ -1,0 +1,143 @@
+.showcase header {
+  display: grid;
+  gap: 8px 64px;
+}
+.showcase h3,
+.earlier h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.showcase h3 {
+  margin-bottom: 2px;
+}
+.showcase header p:not(.links) {
+  max-width: 40em;
+}
+@media (min-width: 960px) {
+  .showcase header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+.features {
+  border: 0;
+  display: grid;
+  margin-top: 20px;
+}
+.features button {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 0;
+  border: 0;
+  border-top: 2px solid #ffffff40;
+  background: none;
+  color: var(--grey);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.features strong {
+  color: var(--teal);
+  font-size: 18px;
+  font-weight: 600;
+}
+.features button:hover strong {
+  color: var(--pale);
+}
+.features [aria-pressed='true'] {
+  border-color: var(--gold);
+  color: #fff;
+}
+.features button[aria-pressed='true'] strong {
+  color: #fff;
+}
+@media (max-width: 639px) {
+  .features [aria-pressed='false'] span {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .features {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+  }
+}
+@media (min-width: 960px) {
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.earlier {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+.earlier h4 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.earlier ul {
+  display: grid;
+  gap: 40px;
+}
+.earlier-body {
+  margin-top: 24px;
+}
+.earlier li img {
+  margin-bottom: 14px;
+  border-radius: 8px;
+}
+.earlier .screen {
+  display: none;
+}
+.showcase .date {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+.tech {
+  color: var(--grey);
+  font-size: 15px;
+}
+@media (min-width: 860px) {
+  .earlier-body {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .earlier ul {
+    gap: 0;
+  }
+  .earlier li {
+    position: relative;
+    padding: 18px 0 10px;
+    border-top: 1px solid #ffffff40;
+  }
+  .earlier li::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease-out;
+  }
+  .earlier li.active::before {
+    transform: none;
+  }
+  .earlier li img {
+    display: none;
+  }
+  .earlier .screen {
+    display: block;
+    margin: 0;
+  }
+}

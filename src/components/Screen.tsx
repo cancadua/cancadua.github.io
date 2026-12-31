@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useState } from 'preact/hooks';
 
 export interface Shot {
   src: string;
-  srcSet?: string;
+  srcset?: string;
   sizes?: string;
   alt: string;
 }

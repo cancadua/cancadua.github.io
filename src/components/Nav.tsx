@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 const sections = [
   { id: 'about', label: 'About' },
@@ -32,7 +32,7 @@ export const Nav = () => {
       const passed = sections.filter(
         ({ id }) => document.getElementById(id)!.getBoundingClientRect().top <= window.innerHeight * 0.4
       );
-      setActive((atEnd ? sections.at(-1) : passed.at(-1) ?? sections[0])!.id);
+      setActive((atEnd ? sections.at(-1) : (passed.at(-1) ?? sections[0]))!.id);
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -44,8 +44,15 @@ export const Nav = () => {
   }, []);
 
   return (
-    <nav ref={nav} aria-label="Main" className={marker ? 'ready' : undefined} onPointerLeave={() => setHovered(null)}>
-      <a className="home" href="#about">Adrian Galus</a>
+    <nav
+      ref={nav}
+      aria-label="Main"
+      className={marker ? 'ready' : undefined}
+      onPointerLeave={() => setHovered(null)}
+    >
+      <a className="home" href="#about">
+        Adrian Galus
+      </a>
       {sections.map(({ id, label }) => (
         <a
           key={id}
@@ -57,7 +64,12 @@ export const Nav = () => {
           {label}
         </a>
       ))}
-      {marker && <span className="marker" style={{ transform: `translateX(${marker.left}px) scaleX(${marker.width})` }} />}
+      {marker && (
+        <span
+          className="marker"
+          style={{ transform: `translateX(${marker.left}px) scaleX(${marker.width})` }}
+        />
+      )}
     </nav>
   );
 };

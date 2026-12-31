@@ -1,0 +1,57 @@
+.screen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 20px;
+  aspect-ratio: 16 / 9;
+  max-height: max(300px, 100svh - 250px);
+  border-radius: 10px;
+  background: #1b130e;
+  box-shadow:
+    0 0 0 1px #ffffff40,
+    0 0 90px #2f9fb033;
+}
+.screen img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  visibility: hidden;
+}
+.screen .previous {
+  visibility: visible;
+}
+.screen .active {
+  z-index: 1;
+  visibility: visible;
+  animation: reveal 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.wipe {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 0 100%;
+  width: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 18px 2px #f2c48499;
+  animation: sweep 0.7s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.screen:not(:has(.previous)) .active {
+  animation: none;
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sweep {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}

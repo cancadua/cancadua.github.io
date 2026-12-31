@@ -1,5 +1,5 @@
-import { email, skills } from './content';
-import { LiveHeading } from './LiveHeading';
+import { LiveHeading } from '../components/LiveHeading';
+import { email, skills } from '../content';
 
 export const Hero = () => (
   <section id="about" className="duo hero">
@@ -7,12 +7,14 @@ export const Hero = () => (
     <div className="start">
       <LiveHeading as="h1" lines={['Hello, my', 'name is Adrian.']} />
       <p className="role">Frontend engineer in Kraków</p>
-      <p>
-        I build enterprise applications, mostly in Angular. After hours I build the backend too.
-      </p>
+      <p>I build enterprise applications, mostly in Angular. After hours I build the backend too.</p>
       <div className="actions">
-        <a className="solid" href="#projects">See my work</a>
-        <a href={`mailto:${email}`}>Email me</a>
+        <a className="button solid" href="#projects">
+          See my work
+        </a>
+        <a className="button" href={`mailto:${email}`}>
+          Email me
+        </a>
       </div>
     </div>
     <dl className="end">

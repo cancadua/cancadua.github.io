@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'preact/hooks';
 
 const COLORS = ['255, 255, 255', '255, 255, 255', '143, 214, 222', '242, 196, 132'];
 const MAX_STREAK = 130;

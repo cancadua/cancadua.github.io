@@ -1,6 +1,6 @@
 // Puts the rendered page into dist/index.html, so the content is there before JavaScript loads.
-import { readFile, readdir, writeFile } from 'node:fs/promises';
-import { render } from '../node_modules/.cache/ssr/entry-server.js';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { render } from '../node_modules/.cache/ssr/prerender.js';
 
 const page = new URL('../dist/index.html', import.meta.url);
 const root = '<div id="root"></div>';
@@ -13,6 +13,9 @@ if (!html.includes(root) || !font) throw new Error('Prerender failed: page root 
 await writeFile(
   page,
   html
-    .replace('</title>', `</title>\n    <link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`)
+    .replace(
+      '</title>',
+      `</title>\n    <link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />`
+    )
     .replace(root, () => `<div id="root">${render()}</div>`)
 );

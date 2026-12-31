@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["**", "!dist", "!package-lock.json", "!CLAUDE.md"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "es5" } },
+  "css": { "formatter": { "quoteStyle": "single" } },
+  "linter": { "rules": { "style": { "noNonNullAssertion": "off" } } },
+  "overrides": [
+    {
+      "includes": ["src/styles/motion.css"],
+      "linter": { "rules": { "complexity": { "noImportantStyles": "off" } } }
+    }
+  ]
+}

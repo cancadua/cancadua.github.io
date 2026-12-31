@@ -1,6 +1,6 @@
-import { contact, email } from './content';
-import { CopyEmail } from './CopyEmail';
-import { LiveHeading } from './LiveHeading';
+import { CopyEmail } from '../components/CopyEmail';
+import { LiveHeading } from '../components/LiveHeading';
+import { contact, email } from '../content';
 
 const icons = {
   mail: 'M2 4h20v16H2zm2 3v11h16V7l-8 6zm1-1 7 5 7-5z',
@@ -16,7 +16,9 @@ export const Contact = () => (
       <LiveHeading as="h2" lines={['Let’s talk.']} />
       <p>Have a role or a project in mind? Write to me.</p>
       <div className="actions">
-        <a className="solid" href={`mailto:${email}`}>Email me</a>
+        <a className="button solid" href={`mailto:${email}`}>
+          Email me
+        </a>
         <CopyEmail email={email} />
       </div>
     </div>
@@ -24,7 +26,9 @@ export const Contact = () => (
       {contact.map(({ label, href, icon }) => (
         <li key={href}>
           <a href={href}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={icons[icon]} /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d={icons[icon]} />
+            </svg>
             {label}
           </a>
         </li>

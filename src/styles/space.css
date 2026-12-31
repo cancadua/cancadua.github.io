@@ -1,0 +1,115 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.backdrop canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.glow {
+  position: absolute;
+  width: 130vmax;
+  height: 130vmax;
+}
+.glow.teal {
+  top: -62vmax;
+  right: -50vmax;
+  background: radial-gradient(closest-side, #1c7f8f61, #0f4c5a2e 45%, transparent);
+}
+.glow.gold {
+  top: 30vh;
+  left: -78vmax;
+  background: radial-gradient(closest-side, #a8602a4d, #5a2f1626 45%, transparent);
+}
+
+/* A planet behind the first screen, lit from the upper left */
+.planet {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -4%;
+  width: min(620px, 92vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 24% 20%, #1d5561, #0a2229 38%, #03080a 68%);
+  box-shadow:
+    inset 2px 2px 2px #ffe3bd,
+    inset 14px 14px 46px #f2b46a66,
+    -10px -10px 80px #2f9fb04d;
+  transform: translateY(-50%);
+  animation: appear 1.8s ease-out both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+/* On narrow screens it becomes a wide horizon above the skills, so its bright edge never crosses the text */
+@media (max-width: 859px) {
+  .planet {
+    grid-area: 2 / 1;
+    top: -56px;
+    right: auto;
+    left: 50%;
+    width: 260vw;
+    transform: translateX(-50%);
+    background: linear-gradient(#0d3039, #03080a 340px);
+    box-shadow:
+      inset 0 2px 2px #ffe3bd,
+      inset 0 14px 40px #f2b46a4d,
+      0 -10px 60px #2f9fb04d;
+    mask-image: linear-gradient(#000 200px, transparent 420px);
+  }
+}
+
+/* The edge of another planet under the last screen */
+#root {
+  position: relative;
+}
+.horizon {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 560px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 90px);
+}
+.horizon::before {
+  content: '';
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  width: max(300vw, 2600px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#0a262d, #020506 420px);
+  box-shadow:
+    inset 0 2px 2px #ffe3bd,
+    inset 0 16px 50px #f2b46a40,
+    0 -14px 80px #2f9fb059;
+  transform: translateX(-50%);
+}
+
+@supports (animation-timeline: scroll()) {
+  .glow {
+    animation: drift-teal linear both;
+    animation-timeline: scroll(root);
+  }
+  .glow.gold {
+    animation-name: drift-gold;
+  }
+}
+@keyframes drift-teal {
+  to {
+    transform: translate(-70vw, 45vh);
+  }
+}
+@keyframes drift-gold {
+  to {
+    transform: translate(85vw, -40vh);
+  }
+}

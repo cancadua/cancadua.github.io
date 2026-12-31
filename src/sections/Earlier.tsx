@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { earlierProjects } from './content';
-import { Screen } from './Screen';
+import { useState } from 'preact/hooks';
+import { Screen } from '../components/Screen';
+import { earlierProjects } from '../content';
 
 const shots = earlierProjects.map(({ name, image }) => ({ src: image, alt: `${name} screenshot` }));
 
@@ -18,7 +18,7 @@ export const Earlier = () => {
               key={name}
               className={i === active ? 'active' : undefined}
               onPointerEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
+              onFocusIn={() => setActive(i)}
             >
               <img src={image} width="960" height="540" loading="lazy" alt="" />
               <h4>{name}</h4>
@@ -27,7 +27,9 @@ export const Earlier = () => {
               <p className="tech">{tech}</p>
               <p className="links">
                 {links.map((link) => (
-                  <a key={link.href} href={link.href} aria-label={`${name}: ${link.label}`}>{link.label}</a>
+                  <a key={link.href} href={link.href} aria-label={`${name}: ${link.label}`}>
+                    {link.label}
+                  </a>
                 ))}
               </p>
             </li>

@@ -1,0 +1,111 @@
+/* First and last screen: who I am at the left line, details at the right one */
+.duo {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  padding: 0;
+  border: 0;
+  animation: none;
+}
+.start,
+.end {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding-block: 12px;
+}
+.start {
+  gap: 16px;
+  padding-left: clamp(18px, 4vw, 48px);
+}
+.start p {
+  max-width: 32em;
+}
+.end {
+  gap: 24px;
+  padding-right: clamp(18px, 4vw, 48px);
+}
+.start::before,
+.end::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #fff;
+  transform-origin: top;
+  animation: grow 0.9s ease-out both;
+}
+.end::before {
+  inset: 0 0 0 auto;
+  transform-origin: bottom;
+}
+.live {
+  margin-bottom: 8px;
+  font-size: clamp(27px, 8.6vw, 40px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.line {
+  display: block;
+  white-space: pre;
+}
+.line span {
+  transition: font-weight 0.25s ease-out;
+}
+.hero .line span {
+  animation: wave 0.8s ease-in-out backwards;
+}
+.hero .start > :not(h1),
+.hero .end > div {
+  animation: rise 0.7s 0.6s ease-out both;
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes wave {
+  from {
+    opacity: 0;
+    font-weight: 100;
+  }
+  50% {
+    opacity: 1;
+    font-weight: 700;
+  }
+  to {
+    font-weight: 300;
+  }
+}
+dt {
+  margin-bottom: 4px;
+  color: var(--grey);
+  font-weight: 600;
+}
+dd {
+  font-size: clamp(17px, 1.5vw, 19px);
+}
+@media (min-width: 860px) {
+  .duo {
+    grid-template-columns: 8fr 5fr;
+    gap: 64px;
+  }
+  .live {
+    font-size: clamp(44px, 5vw, 64px);
+  }
+  .hero .end {
+    text-align: right;
+  }
+}
+.role {
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { tavern } from './content';
-import { Screen } from './Screen';
+import { useState } from 'preact/hooks';
+import { Screen } from '../components/Screen';
+import { tavern } from '../content';
 
 const shots = tavern.features.map(({ image, alt }) => ({
   src: `/${image}-1680.webp`,
-  srcSet: `/${image}-840.webp 840w, /${image}-1680.webp 1680w`,
+  srcset: `/${image}-840.webp 840w, /${image}-1680.webp 1680w`,
   sizes: '(min-width: 1290px) 1150px, 92vw',
   alt,
 }));
@@ -23,13 +23,17 @@ export const Showcase = () => {
           <p>{text}</p>
         </div>
         <p className="links">
-          {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
         </p>
       </header>
 
       <Screen shots={shots} active={active} />
 
-      <div className="features" role="group" aria-label="Features">
+      <fieldset className="features" aria-label="Features">
         {features.map((feature, i) => (
           <button
             key={feature.title}
@@ -42,7 +46,7 @@ export const Showcase = () => {
             <span>{feature.text}</span>
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <ol className="stack" aria-label="How it is built">
         {stack.map(({ part, tech, host }) => (

@@ -1,0 +1,113 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid #ffffff2e;
+  background: #000000a6;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 2;
+  padding: 12px 20px;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+.skip:focus {
+  top: 12px;
+}
+nav {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(12px, 4.2vw, 56px);
+}
+nav a {
+  padding-block: 18px;
+  color: var(--teal);
+  font-size: clamp(14px, 4.2vw, 16px);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+@media (min-width: 800px) {
+  nav a {
+    font-size: clamp(16px, 2vw, 21px);
+  }
+}
+nav .home {
+  position: relative;
+  margin-right: auto;
+  padding-left: 16px;
+  color: #fff;
+  font-weight: 600;
+}
+nav .home::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 30%;
+  bottom: 30%;
+  width: 2px;
+  background: var(--teal);
+  transition:
+    top 0.3s,
+    bottom 0.3s;
+}
+nav .home:hover::before {
+  top: 20%;
+  bottom: 20%;
+}
+@media (max-width: 639px) {
+  nav .home {
+    display: none;
+  }
+  nav {
+    justify-content: space-between;
+  }
+}
+nav a:hover {
+  color: var(--pale);
+}
+nav a[aria-current] {
+  color: #fff;
+  text-decoration: underline 2px;
+  text-underline-offset: 8px;
+}
+nav.ready a[aria-current] {
+  text-decoration: none;
+}
+.marker {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 1px;
+  height: 2px;
+  background: var(--gold);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+/* Where supported, the line under the header shows reading progress */
+@supports (animation-timeline: scroll()) {
+  .top::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--nebula);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}

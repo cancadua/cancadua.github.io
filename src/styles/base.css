@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  --teal: #8fd6de;
+  --pale: #d8f4f7;
+  --gold: #f2c484;
+  --nebula: linear-gradient(90deg, #5fb9c6, #fff 55%, #f2b46a);
+  --grey: #b9bfcc;
+  --gutter: max(16px, 4vw, (100vw - 1200px) / 2);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: #000;
+  color: #fff;
+  font:
+    400 17px / 1.6 'Montserrat Variable',
+    Montserrat,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 4px;
+}
+
+h2 {
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.date {
+  margin-bottom: 6px;
+  color: var(--grey);
+  font-size: 15px;
+  font-weight: 500;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+.links a {
+  padding-block: 9px;
+  color: var(--teal);
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+.links a:hover {
+  color: var(--pale);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.button:hover,
+.button.solid {
+  background: #fff;
+  color: #000;
+}
+.button.solid:hover {
+  background: var(--pale);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+footer {
+  padding: 16px;
+  border-top: 1px solid #ffffff2e;
+  background: #000000a6;
+  text-align: center;
+}

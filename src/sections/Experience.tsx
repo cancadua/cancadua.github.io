@@ -1,4 +1,4 @@
-import { experience } from './content';
+import { experience } from '../content';
 
 export const Experience = () => (
   <section id="experience">
