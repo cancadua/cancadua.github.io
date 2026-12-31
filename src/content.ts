@@ -15,30 +15,45 @@ export const skills = [
 export interface Project {
   name: string;
   image: string;
-  smallImage?: string;
   text: string;
-  points?: string[];
-  stack?: { part: string; tech: string; host: string }[];
   tags: string[];
   links: { label: string; href: string }[];
 }
 
-export const mainProject: Project = {
+export const tavern = {
   name: 'KC Lord’s Tavern',
-  image: '/kc-home.webp',
-  smallImage: '/kc-home-720.webp',
-  text: 'Guides and planning tools for players of the game King’s Choice, from the interface to the API and database.',
-  points: [
-    'Players plan together on a shared map. When two edits collide, the API merges them, so nobody’s move is lost.',
-    'Alliance leaders see who to reward next, scored from activity and past awards.',
-    'Public pages are prerendered to HTML, and everything beyond the home page is lazy-loaded.',
+  text: 'Guides and planning tools for players of the game King’s Choice, from the interface to the API and database. Behind a login, alliance leaders also track rewards and see who to award next.',
+  features: [
+    {
+      title: 'Event guides',
+      text: 'Rules, numbers and strategy, prerendered to HTML at build time.',
+      image: 'tavern-home',
+      alt: 'Home page with a search field over an illustration of a medieval tavern',
+    },
+    {
+      title: 'Shared map',
+      text: 'Players plan together. When two edits collide, the API merges them.',
+      image: 'tavern-map',
+      alt: 'Planning board with cities split into populated and vacant',
+    },
+    {
+      title: 'Score calculator',
+      text: 'Turns planned energy into points and shows the next goal within reach.',
+      image: 'tavern-score',
+      alt: 'Calculator with energy settings on the left and the resulting score on the right',
+    },
+    {
+      title: 'Daily plan',
+      text: 'A checklist of daily and weekly tasks that starts over by itself.',
+      image: 'tavern-guide',
+      alt: 'Daily and weekly plan with a list of tasks to tick off',
+    },
   ],
   stack: [
     { part: 'Site', tech: 'Angular 22', host: 'GitHub Pages' },
     { part: 'API', tech: 'ASP.NET Core', host: 'Render' },
     { part: 'Database', tech: 'PostgreSQL', host: 'Neon' },
   ],
-  tags: ['TypeScript', 'C#', 'EF Core', 'Docker', 'GitHub Actions'],
   links: [
     { label: 'Visit the site', href: 'https://kc-lords-tavern.com/' },
     { label: 'Frontend code', href: 'https://github.com/cancadua/fan-site-kings-choice' },

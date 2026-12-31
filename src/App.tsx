@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { contact, earlierProjects, email, mainProject } from './content';
+import { contact, earlierProjects, email } from './content';
 import { CopyEmail } from './CopyEmail';
 import { Hero } from './Hero';
 import { Nav } from './Nav';
 import { ProjectCard } from './ProjectCard';
+import { Showcase } from './Showcase';
 
 const icons = {
   mail: 'M2 4h20v16H2zm2 3v11h16V7l-8 6zm1-1 7 5 7-5z',
@@ -32,7 +33,7 @@ export const App = () => (
 
       <section id="projects" className="right">
         <h2>Projects</h2>
-        <ProjectCard project={mainProject} main />
+        <Showcase />
         <div className="earlier">
           {earlierProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
         </div>
